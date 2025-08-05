@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточка товара</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .product-card {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        .product-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .product-header {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .gallery {
+            position: relative;
+        }
+        
+        .main-image {
+            width: 100%;
+            border-radius: 8px;
+            cursor: zoom-in;
+        }
+        
+        .thumbnails {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .thumbnail {
+            width: 70px;
+            height: 70px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .thumbnail.active {
+            border-color: #3498db;
+        }
+        
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .info h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .sku-rating {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #7f8c8d;
+        }
+        
+        .rating {
+            color: #f39c12;
+        }
+        
+        .price-block {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .current-price {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #95a5a6;
+            margin-left: 10px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-cart {
+            background: #3498db;
+            color: white;
+            flex: 2;
+        }
+        
+        .btn-buy {
+            background: #2ecc71;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-fav {
+            background: #f5f5f5;
+            width: 50px;
+            font-size: 18px;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .quantity {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            background: #ecf0f1;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .qty-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+        }
+        
+        .specs {
+            margin: 30px 0;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ecf0f1;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: #f9f9f9;
+            border: 1px solid #ecf0f1;
+            border-bottom: none;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .tab.active {
+            background: white;
+            border-bottom: 2px solid #3498db;
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .features li {
+            margin-bottom: 10px;
+            list-style-position: inside;
+        }
+        
+        .reviews {
+            margin-top: 40px;
+        }
+        
+        .review {
+            border: 1px solid #ecf0f1;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .related-products {
+            margin-top: 40px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .product-mini {
+            border: 1px solid #ecf0f1;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .product-mini img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="product-card">
+        <!-- Медиа-блок -->
+        <div class="product-header">
+            <div class="gallery">
+                <div class="badge">-20%</div>
+                <img src="https://via.placeholder.com/600x600" alt="Основное фото товара" class="main-image">
+                <div class="thumbnails">
+                    <img src="https://via.placeholder.com/100x100" alt="Превью 1" class="thumbnail active">
+                    <img src="https://via.placeholder.com/100x100" alt="Превью 2" class="thumbnail">
+                    <img src="https://via.placeholder.com/100x100" alt="Превью 3" class="thumbnail">
+                    <img src="https://via.placeholder.com/100x100" alt="Превью 4" class="thumbnail">
+                </div>
+            </div>
+            
+            <!-- Основная информация и покупка -->
+            <div class="info">
+                <h1>Смартфон Samsung Galaxy S23 Ultra 12/512GB Green</h1>
+                <div class="sku-rating">
+                    <span class="sku">Артикул: SM-S918BZKGSEK</span>
+                    <span class="rating">★★★★★ (134 отзыва)</span>
+                </div>
+                <p class="short-desc">Флагманский смартфон с камерой 200 МП, стилусом S Pen и мощным процессором Snapdragon 8 Gen 2.</p>
+                
+                <div class="price-block">
+                    <div class="current-price">89 999 ₽ <span class="old-price">99 999 ₽</span></div>
+                </div>
+                
+                <div class="actions">
+                    <button class="btn btn-cart">Добавить в корзину</button>
+                    <button class="btn btn-buy">Купить сейчас</button>
+                    <button class="btn btn-fav">♥</button>
+                </div>
+                
+                <div class="quantity">
+                    <button class="qty-btn">-</button>
+                    <input type="text" class="qty-input" value="1">
+                    <button class="qty-btn">+</button>
+                    <span style="margin-left: 15px;">В наличии: 12 шт.</span>
+                </div>
+                
+                <!-- Характеристики -->
+                <div class="specs">
+                    <h3>Характеристики:</h3>
+                    <ul>
+                        <li><strong>Экран:</strong> 6.8" Dynamic AMOLED 2X (3088x1440)</li>
+                        <li><strong>Процессор:</strong> Snapdragon 8 Gen 2</li>
+                        <li><strong>Память:</strong> 12 ГБ RAM, 512 ГБ ROM</li>
+                        <li><strong>Камера:</strong> 200 МП + 12 МП + 10 МП + 10 МП</li>
+                        <li><strong>Батарея:</strong> 5000 мАч</li>
+                        <li><strong>Цвет:</strong> Зеленый</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Табы с описанием и характеристиками -->
+        <div class="tabs">
+            <div class="tab active">Описание</div>
+            <div class="tab">Характеристики</div>
+            <div class="tab">Отзывы (134)</div>
+            <div class="tab">Доставка и возврат</div>
+        </div>
+        
+        <div class="tab-content">
+            <h2>Подробное описание</h2>
+            <p>Флагманский смартфон Samsung Galaxy S23 Ultra сочетает в себе инновационные технологии и элегантный дизайн. С камерой разрешением 200 МП вы сможете делать профессиональные фотографии в любых условиях.</p>
+            
+            <h3>Основные преимущества:</h3>
+            <ul class="features">
+                <li>Мощный процессор Snapdragon 8 Gen 2 для максимальной производительности</li>
+                <li>Яркий 6.8-дюймовый экран с адаптивной частотой обновления до 120 Гц</li>
+                <li>Встроенный стилус S Pen для удобной работы с документами и творчества</li>
+                <li>Батарея на 5000 мАч с поддержкой быстрой зарядки 45W</li>
+                <li>Степень защиты IP68 от воды и пыли</li>
+            </ul>
+        </div>
+        
+        <!-- Отзывы -->
+        <div class="reviews">
+            <h2>Отзывы покупателей</h2>
+            <div class="review">
+                <div class="review-header">
+                    <span class="author">Иван Петров</span>
+                    <span class="rating">★★★★★</span>
+                    <span class="date">15.07.2023</span>
+                </div>
+                <p>Отличный телефон! Батарея держит 2 дня при умеренном использовании. Камера просто невероятная - снимки получаются как с профессионального фотоаппарата.</p>
+            </div>
+            <button class="btn btn-cart">Оставить отзыв</button>
+        </div>
+        
+        <!-- Сопутствующие товары -->
+        <div class="related-products">
+            <h2>С этим товаром покупают</h2>
+            <div class="products-grid">
+                <div class="product-mini">
+                    <img src="https://via.placeholder.com/150x150" alt="Чехол">
+                    <h3>Чехол защитный</h3>
+                    <p>1 299 ₽</p>
+                </div>
+                <div class="product-mini">
+                    <img src="https://via.placeholder.com/150x150" alt="Наушники">
+                    <h3>Galaxy Buds2 Pro</h3>
+                    <p>14 999 ₽</p>
+                </div>
+                <div class="product-mini">
+                    <img src="https://via.placeholder.com/150x150" alt="Зарядка">
+                    <h3>Зарядное устройство 45W</h3>
+                    <p>3 499 ₽</p>
+                </div>
+                <div class="product-mini">
+                    <img src="https://via.placeholder.com/150x150" alt="Стекло">
+                    <h3>Защитное стекло</h3>
+                    <p>899 ₽</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
